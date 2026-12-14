@@ -16,13 +16,13 @@ if (!TOKEN) throw new Error('GH_TOKEN is required');
 // anim: 0 = static, 1 = gentle fades, 2 = everything (glow, shimmer, typing, scanlines)
 const THEMES = {
   gold: { dir: '', anim: 1, bg: '#0d0d0d', panel: '#151515', border: '#2a2400', stroke: '#222', accent: '#FFD700', accent2: '#FFC200', text: '#e6e6e6', muted: '#8a8a8a', faint: '#666', grid: '#262626', empty: '#1c1c1c',
-    series: ['#FFD700', '#FF9F1C', '#E9E3C9', '#8C7A2E'], heat: '#FFD700', langs: null, good: '#9ece6a', bad: '#f7768e' },
+    series: ['#FFD700', '#FF9F1C', '#E9E3C9', '#8C7A2E'], heat: '#FFD700', langs: null, artDim: '#5c4a12', artBright: '#FFD700', good: '#9ece6a', bad: '#f7768e' },
   mono: { dir: 'mono', anim: 0, bg: '#0a0a0a', panel: '#111111', border: '#262626', stroke: '#1f1f1f', accent: '#fafafa', accent2: '#a3a3a3', text: '#e5e5e5', muted: '#8a8a8a', faint: '#5c5c5c', grid: '#1c1c1c', empty: '#171717',
-    series: ['#fafafa', '#a3a3a3', '#6b6b6b', '#404040'], heat: '#fafafa', langs: ['#fafafa', '#d4d4d4', '#a3a3a3', '#737373', '#525252', '#404040', '#2a2a2a'], good: '#d4d4d4', bad: '#737373' },
+    series: ['#fafafa', '#a3a3a3', '#6b6b6b', '#404040'], heat: '#fafafa', langs: ['#fafafa', '#d4d4d4', '#a3a3a3', '#737373', '#525252', '#404040', '#2a2a2a'], artDim: '#3d3d3d', artBright: '#fafafa', good: '#d4d4d4', bad: '#737373' },
   catppuccin: { dir: 'catppuccin', anim: 1, bg: '#1e1e2e', panel: '#181825', border: '#313244', stroke: '#313244', accent: '#cba6f7', accent2: '#89b4fa', text: '#cdd6f4', muted: '#9399b2', faint: '#6c7086', grid: '#313244', empty: '#262637',
-    series: ['#cba6f7', '#89b4fa', '#a6e3a1', '#fab387'], heat: '#cba6f7', langs: ['#cba6f7', '#89b4fa', '#94e2d5', '#a6e3a1', '#f9e2af', '#fab387', '#585b70'], good: '#a6e3a1', bad: '#f38ba8' },
+    series: ['#cba6f7', '#89b4fa', '#a6e3a1', '#fab387'], heat: '#cba6f7', langs: ['#cba6f7', '#89b4fa', '#94e2d5', '#a6e3a1', '#f9e2af', '#fab387', '#585b70'], artDim: '#7f849c', artBright: '#cba6f7', good: '#a6e3a1', bad: '#f38ba8' },
   neon: { dir: 'neon', anim: 2, bg: '#0d0b14', panel: '#15121f', border: '#3b2a5c', stroke: '#2a2340', accent: '#f472b6', accent2: '#22d3ee', accent3: '#a78bfa', text: '#e2e8f0', muted: '#8b89a8', faint: '#5f5c7a', grid: '#221d33', empty: '#1a1626',
-    series: ['#22d3ee', '#f472b6', '#a78bfa', '#34d399'], heat: '#22d3ee', langs: ['#22d3ee', '#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#fb7185', '#475569'], good: '#34d399', bad: '#fb7185' },
+    series: ['#22d3ee', '#f472b6', '#a78bfa', '#34d399'], heat: '#22d3ee', langs: ['#22d3ee', '#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#fb7185', '#475569'], artDim: '#5b3fa0', artBright: '#22d3ee', good: '#34d399', bad: '#fb7185' },
 };
 const SERIES_KEYS = [['commits', 'Commits'], ['prs', 'Pull requests'], ['reviews', 'Reviews'], ['issues', 'Issues']];
 
@@ -408,12 +408,13 @@ function topReposCard(T, byRepo, login) {
 }
 
 // Terminal "neofetch" card: ASCII avatar on the left, profile + live GitHub stats on the right.
-function neofetchCard(T, d, profile, ascii) {
+function neofetchCard(T, d, profile, ascii, toneMap) {
   const t = d.totals;
   const W = 58; // characters per info line
   const CW = 8.4, LH = 19, FS = 14; // char width, line height, font size (info column)
   const art = ascii.split('\n');
-  const AW = Math.max(...art.map((l) => l.length)); const ACW = 7.0; const AFS = 12;
+  const tone = (toneMap || '').split('\n');
+  const AW = Math.max(...art.map((l) => [...l].length)); const ACW = 7.2; const AFS = 13; const ALH = 14.4;
   const x0 = 28, ix = x0 + AW * ACW + 34, y0 = 46;
   const key = T.anim > 1 ? T.accent2 : T.accent;
   const head = T.anim > 1 ? T.accent : T.accent2;
@@ -442,13 +443,25 @@ function neofetchCard(T, d, profile, ascii) {
     lines.push([[k, key], [': ', T.faint], ['.'.repeat(dots) + ' ', T.faint], [net + ' ( ', T.text], [add, T.good], [', ', T.text], [del, T.bad], [' )', T.text]]);
   }
 
-  const rows = Math.max(art.length, lines.length);
-  const h = y0 + rows * LH + 24;
   const w = Math.round(ix + W * CW + 28);
-  const artFill = T.anim ? 'url(#artgrad)' : T.text;
-  const artTop = y0 + Math.max(0, (lines.length - art.length) / 2) * LH;
-  const artSvg = art.map((l, i) => (l.trim()
-    ? `<text x="${x0}" y="${(artTop + i * LH * 0.98).toFixed(1)}" fill="${artFill}" font-size="${AFS}" xml:space="preserve" textLength="${(l.length * ACW).toFixed(1)}" lengthAdjust="spacingAndGlyphs"${T.anim ? ` class="fade"${delay(T, 0.03 * i)}` : ''}>${esc(l)}</text>` : '')).join('');
+  const lerp = (c1, c2, k) => '#' + [1, 3, 5].map((o) => Math.round(parseInt(c1.slice(o, o + 2), 16) * (1 - k) + parseInt(c2.slice(o, o + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+  const toneColor = (t) => lerp(T.artDim, T.artBright, (Number(t) - 1) / 8);
+  const artH = art.length * ALH;
+  const artTop = y0 - FS + Math.max(0, (lines.length * LH - artH) / 2) + AFS;
+  const h = Math.max(y0 + lines.length * LH, artTop + artH) + 24;
+  const artSvg = art.map((l, i) => {
+    const chars = [...l]; if (!l.trim()) return '';
+    const tl = [...(tone[i] || '')];
+    // group runs of the same tone into one tspan
+    let spans = '', run = '', cur = null;
+    chars.forEach((ch, j) => {
+      const t = tl[j] && tl[j] !== '0' ? tl[j] : (ch.trim() && ch !== '\u2800' ? '5' : '0');
+      if (t !== cur && run) { spans += `<tspan fill="${cur === '0' ? 'none' : toneColor(cur)}">${esc(run)}</tspan>`; run = ''; }
+      cur = t; run += ch;
+    });
+    if (run) spans += `<tspan fill="${cur === '0' ? 'none' : toneColor(cur)}">${esc(run)}</tspan>`;
+    return `<text x="${x0}" y="${(artTop + i * ALH).toFixed(1)}" font-size="${AFS}" xml:space="preserve" textLength="${(chars.length * ACW).toFixed(1)}" lengthAdjust="spacingAndGlyphs"${T.anim ? ` class="fade"${delay(T, 0.025 * i)}` : ''}>${spans}</text>`;
+  }).join('');
 
   const lineSvg = lines.map((segs, i) => {
     if (!segs.length) return '';
@@ -469,12 +482,9 @@ function neofetchCard(T, d, profile, ascii) {
     ? `<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${(0.7 + lines.length * 0.16).toFixed(2)}s" dur="0.01s" fill="freeze"/><rect class="blink" x="${ix + lastLen * CW + 8}" y="${lastY - FS + 2}" width="9" height="${FS + 2}" fill="${T.accent2}"/></g>`
     : '';
   const scan = T.anim > 1
-    ? `<rect x="${x0 - 8}" y="0" width="${AW * ACW + 16}" height="3" fill="${T.accent2}" opacity=".35" class="glow"><animate attributeName="y" values="${artTop - 14};${artTop + art.length * LH * 0.98};${artTop - 14}" dur="5s" repeatCount="indefinite"/></rect>`
+    ? `<rect x="${x0 - 8}" y="0" width="${AW * ACW + 16}" height="3" fill="${T.accent2}" opacity=".35" class="glow"><animate attributeName="y" values="${artTop - AFS};${artTop + artH - AFS};${artTop - AFS}" dur="5s" repeatCount="indefinite"/></rect>`
     : '';
-  const artDefs = T.anim ? `<defs><linearGradient id="artgrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${T.accent}"/><stop offset="1" stop-color="${T.accent2}"/>
-      ${T.anim > 1 ? `<animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="8s" repeatCount="indefinite"/>` : ''}
-    </linearGradient></defs>` : '';
+  const artDefs = '';
   const bar = `<circle cx="22" cy="20" r="5" fill="#ff5f57"/><circle cx="40" cy="20" r="5" fill="#febc2e"/><circle cx="58" cy="20" r="5" fill="#28c840"/>
     <text x="${w / 2}" y="24" fill="${T.faint}" font-size="12" text-anchor="middle">${esc(profile.prompt)} — neofetch</text>`;
 
@@ -502,6 +512,8 @@ const view = {
 const langs = languages(data.byRepo);
 const profile = JSON.parse(readFileSync(join(HERE, 'profile.json'), 'utf8'));
 const ascii = readFileSync(join(HERE, 'ascii.txt'), 'utf8').replace(/\r/g, '').replace(/\n+$/, '');
+let toneMap = '';
+try { toneMap = readFileSync(join(HERE, 'ascii-tone.txt'), 'utf8').replace(/\r/g, ''); } catch { /* optional */ }
 
 for (const T of Object.values(THEMES)) {
   const dir = join(OUT, T.dir);
@@ -511,6 +523,6 @@ for (const T of Object.values(THEMES)) {
   writeFileSync(join(dir, 'languages.svg'), languagesCard(T, langs));
   writeFileSync(join(dir, 'rhythm.svg'), rhythmCard(T, data.times));
   writeFileSync(join(dir, 'top-repos.svg'), topReposCard(T, data.byRepo, data.viewer.login));
-  writeFileSync(join(dir, 'neofetch.svg'), neofetchCard(T, view, profile, ascii));
+  writeFileSync(join(dir, 'neofetch.svg'), neofetchCard(T, view, profile, ascii, toneMap));
 }
 console.log(`Wrote ${Object.keys(THEMES).length} themes to ${OUT}: ${data.times.length} commits, ${data.byRepo.length} repositories, lifetime ${data.lifetime} contributions.`);
