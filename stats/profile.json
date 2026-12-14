@@ -9,7 +9,7 @@
       ["IDE", "VS Code, Antigravity, Jupyter"]
     ] },
     { "rows": [
-      ["Languages.Programming", "Python, JavaScript, TypeScript"],
+      ["Languages.Programming", "Python, JavaScript, Java, C, Rust"],
       ["Languages.Web", "React, Next.js, Flask"],
       ["Languages.ML", "PyTorch, TensorFlow, HuggingFace"],
       ["Languages.Data", "scikit-learn, MongoDB, PostgreSQL"]
