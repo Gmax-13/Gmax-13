@@ -1,7 +1,7 @@
 // CodePulse profile stats: renders GitHub activity cards (public + private + organizations) as SVG,
 // in several themes. Usage: GH_TOKEN=<token with repo, read:org> node stats/generate.mjs [outDir]
 // Private repositories only contribute to totals; their names are never written to the cards
-// (the top-repositories card lists public repositories only).
+// (in the top-repositories card a private repository shows its stats under a masked title).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -382,29 +382,42 @@ function rhythmCard(T, times) {
 // Rough text width for 12px sans-serif (no DOM in Node).
 function measure(t) { return [...t].reduce((w, ch) => w + (/[ilI.,·:'|!]/.test(ch) ? 3.4 : /[mwMW]/.test(ch) ? 10 : /[A-Z0-9]/.test(ch) ? 7.8 : 6.6), 0); }
 
+// Masked titles for private repositories: commits, type and language are shown, the name never is.
+const SECRET_TITLES = ["Something's cooking", 'Top secret build', 'Under wraps'];
+
 function topReposCard(T, byRepo, login) {
-  const top = byRepo.filter((r) => !r.repository.isPrivate).sort((a, b) => b.contributions.totalCount - a.contributions.totalCount).slice(0, 3);
+  const top = [...byRepo].sort((a, b) => b.contributions.totalCount - a.contributions.totalCount).slice(0, 3);
   const max = Math.max(1, ...top.map((r) => r.contributions.totalCount));
-  const tw = 309, gap = 12;
+  const tw = 309, gap = 12; let secret = 0;
   const tiles = top.map((r, i) => {
     const repo = r.repository; const x = 24 + i * (tw + gap); const y = 62;
-    const name = repo.nameWithOwner.startsWith(login + '/') ? repo.nameWithOwner.slice(login.length + 1) : repo.nameWithOwner;
     const kind = repo.owner.login === login ? 'Personal' : repo.owner.__typename === 'Organization' ? 'Organization' : 'Collaborator';
     const lang = repo.primaryLanguage;
     const n = r.contributions.totalCount; const bw = ((tw - 28) * n) / max;
-    const label = name.length > 30 ? name.slice(0, 29) + '…' : name;
-    const meta = `${fmt(n)} commits · ${kind} · `;
+    let title;
+    if (repo.isPrivate) {
+      const label = SECRET_TITLES[secret++ % SECRET_TITLES.length];
+      // Animated ellipsis in the full-animation theme, a plain one otherwise.
+      const dots = T.anim > 1
+        ? [0, 1, 2].map((k) => `<tspan>.<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;${(0.2 + k * 0.2).toFixed(1)};0.85;1" dur="1.6s" repeatCount="indefinite"/></tspan>`).join('')
+        : '…';
+      title = `<tspan fill="${T.muted}">🔒 </tspan><tspan fill="${T.text}" font-style="italic">${esc(label)}</tspan><tspan fill="${T.text}">${dots}</tspan>`;
+    } else {
+      const name = repo.nameWithOwner.startsWith(login + '/') ? repo.nameWithOwner.slice(login.length + 1) : repo.nameWithOwner;
+      title = `<tspan fill="${T.text}">${esc(name.length > 30 ? name.slice(0, 29) + '…' : name)}</tspan>`;
+    }
+    const meta = `${fmt(n)} commits · ${repo.isPrivate ? 'Private · ' : ''}${kind}`;
+    const langSpan = lang ? ` · <tspan fill="${lang.color || T.accent}">●</tspan> ${esc(lang.name)}` : '';
     const barFill = T.anim > 1 ? 'url(#shine)' : T.accent;
     const grow = T.anim > 1 ? `<animate attributeName="width" from="0" to="${Math.max(bw, 6)}" dur="1.2s" fill="freeze"/>` : '';
-    return `<g class="fade"${delay(T, 0.15 * i)}><rect x="${x}" y="${y}" width="${tw}" height="92" rx="10" fill="${T.panel}" stroke="${T.stroke}"/>
+    return `<g class="fade"${delay(T, 0.15 * i)}><rect x="${x}" y="${y}" width="${tw}" height="92" rx="10" fill="${T.panel}" stroke="${T.stroke}"${repo.isPrivate ? ' stroke-dasharray="5 4"' : ''}/>
       <text x="${x + 14}" y="${y + 26}" fill="${T.anim > 1 ? T.accent2 : T.accent}" font-size="15" font-weight="700">#${i + 1}</text>
-      <text x="${x + 44}" y="${y + 26}" fill="${T.text}" font-size="15" font-weight="600">${esc(label)}</text>
-      <text x="${x + 14}" y="${y + 48}" fill="${T.muted}" font-size="12">${esc(lang ? meta : meta.slice(0, -3))}</text>
-      ${lang ? `<circle cx="${x + 14 + measure(meta) + 5}" cy="${y + 44}" r="4.5" fill="${lang.color || T.accent}"/><text x="${x + 14 + measure(meta) + 13}" y="${y + 48}" fill="${T.muted}" font-size="12">${esc(lang.name)}</text>` : ''}
+      <text x="${x + 44}" y="${y + 26}" font-size="15" font-weight="600">${title}</text>
+      <text x="${x + 14}" y="${y + 48}" fill="${T.muted}" font-size="12">${esc(meta)}${langSpan}</text>
       <rect x="${x + 14}" y="${y + 66}" width="${tw - 28}" height="8" rx="4" fill="${T.empty}"/>
       <rect x="${x + 14}" y="${y + 66}" width="${Math.max(bw, 6)}" height="8" rx="4" fill="${barFill}">${grow}</rect></g>`;
   }).join('');
-  return frame(T, 1000, 176, 'TOP REPOSITORIES', 'public repos · by my commits · last 12 months', tiles);
+  return frame(T, 1000, 176, 'TOP REPOSITORIES', 'by my commits · last 12 months · private repos stay anonymous', tiles);
 }
 
 // Terminal "neofetch" card: ASCII avatar on the left, profile + live GitHub stats on the right.

@@ -44,7 +44,7 @@
   <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/catppuccin/activity.svg" width="100%" alt="Activity, last 12 months"/>
   <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/catppuccin/languages.svg" width="49%" alt="Languages"/>
   <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/catppuccin/rhythm.svg" width="49%" alt="When I code"/>
-  <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/catppuccin/top-repos.svg" width="100%" alt="Top public repositories"/>
+  <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/catppuccin/top-repos.svg" width="100%" alt="Top repositories (private ones stay anonymous)"/>
 </p>
 
 ### 🔬 Projects
