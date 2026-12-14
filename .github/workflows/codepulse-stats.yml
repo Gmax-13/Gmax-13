@@ -1,0 +1,39 @@
+name: CodePulse Stats
+
+# Regenerates the profile stats cards (public + private + organization activity) once a day.
+# Needs a repository secret CODEPULSE_TOKEN: a classic personal access token with the
+# "repo" and "read:org" scopes. The default GITHUB_TOKEN cannot read your other private repos.
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # 06:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate cards
+        run: node stats/generate.mjs dist
+        env:
+          GH_TOKEN: ${{ secrets.CODEPULSE_TOKEN }}
+          STATS_TZ: Asia/Kolkata
+
+      - name: Push to stats branch
+        uses: crazy-max/ghaction-github-pages@v3
+        with:
+          target_branch: stats
+          build_dir: dist
+          commit_message: Update CodePulse stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

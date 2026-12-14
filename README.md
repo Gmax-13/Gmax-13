@@ -67,14 +67,23 @@ interests:
 ### 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Gmax-13&show_icons=true&theme=github_dark&hide_border=true&bg_color=0d0d0d&title_color=FFD700&icon_color=FFD700&text_color=e0e0e0&ring_color=FFD700&include_all_commits=true&count_private=true" width="48%"/>
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Gmax-13&theme=highcontrast&hide_border=true&background=0d0d0d&stroke=FFD700&ring=FFD700&fire=FFD700&currStreakLabel=FFD700&sideLabels=e0e0e0&dates=888888&currStreakNum=FFD700&sideNums=e0e0e0" width="48%"/>
+  <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/overview.svg" width="100%" alt="CodePulse overview: contributions, commits, pull requests, streak and coding personality"/>
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Gmax-13&layout=donut&theme=github_dark&hide_border=true&bg_color=0d0d0d&title_color=FFD700&text_color=e0e0e0&langs_count=6" width="38%"/>
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Gmax-13&bg_color=0d0d0d&color=FFD700&line=FFC200&point=FFD700&area=true&area_color=332200&hide_border=true" width="58%"/>
+  <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/activity.svg" width="100%" alt="Contributions per month over the last 12 months"/>
 </p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/languages.svg" width="49%" alt="Languages weighted by commits"/>
+  <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/rhythm.svg" width="49%" alt="Commits by weekday and hour"/>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Gmax-13/Gmax-13/stats/top-repos.svg" width="100%" alt="Top public repositories by commits"/>
+</p>
+
+<p align="center"><sub>Generated daily by <b>CodePulse</b> from public, private and organization activity · private repositories are counted, never named</sub></p>
 
 ---
 
