@@ -22,7 +22,7 @@ const THEMES = {
   catppuccin: { dir: 'catppuccin', anim: 1, bg: '#1e1e2e', panel: '#181825', border: '#313244', stroke: '#313244', accent: '#cba6f7', accent2: '#89b4fa', text: '#cdd6f4', muted: '#9399b2', faint: '#6c7086', grid: '#313244', empty: '#262637',
     series: ['#cba6f7', '#89b4fa', '#a6e3a1', '#fab387'], heat: '#cba6f7', langs: ['#cba6f7', '#89b4fa', '#94e2d5', '#a6e3a1', '#f9e2af', '#fab387', '#585b70'], artDim: '#7f849c', artBright: '#cba6f7', good: '#a6e3a1', bad: '#f38ba8' },
   neon: { dir: 'neon', anim: 2, bg: '#0d0b14', panel: '#15121f', border: '#3b2a5c', stroke: '#2a2340', accent: '#f472b6', accent2: '#22d3ee', accent3: '#a78bfa', text: '#e2e8f0', muted: '#8b89a8', faint: '#5f5c7a', grid: '#221d33', empty: '#1a1626',
-    series: ['#22d3ee', '#f472b6', '#a78bfa', '#34d399'], heat: '#22d3ee', langs: ['#22d3ee', '#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#fb7185', '#475569'], artDim: '#5b3fa0', artBright: '#22d3ee', good: '#34d399', bad: '#fb7185' },
+    series: ['#22d3ee', '#f472b6', '#a78bfa', '#34d399'], heat: '#22d3ee', langs: ['#22d3ee', '#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#fb7185', '#475569'], artDim: '#7a5cc4', artBright: '#22d3ee', good: '#34d399', bad: '#fb7185' },
 };
 const SERIES_KEYS = [['commits', 'Commits'], ['prs', 'Pull requests'], ['reviews', 'Reviews'], ['issues', 'Issues']];
 
@@ -414,7 +414,9 @@ function neofetchCard(T, d, profile, ascii, toneMap) {
   const CW = 8.4, LH = 19, FS = 14; // char width, line height, font size (info column)
   const art = ascii.split('\n');
   const tone = (toneMap || '').split('\n');
-  const AW = Math.max(...art.map((l) => [...l].length)); const ACW = 7.2; const AFS = 13; const ALH = 14.4;
+  const AW = Math.max(...art.map((l) => [...l].length));
+  // Fit the portrait into ~440px; character cells keep a 0.485 width/height ratio so it isn't squashed.
+  const ACW = 440 / AW; const ALH = ACW / 0.485; const AFS = ALH * 0.9;
   const x0 = 28, ix = x0 + AW * ACW + 34, y0 = 46;
   const key = T.anim > 1 ? T.accent2 : T.accent;
   const head = T.anim > 1 ? T.accent : T.accent2;
