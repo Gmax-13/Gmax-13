@@ -472,8 +472,11 @@ function neofetchCard(T, d, profile, ascii, toneMap, logo, logoToneMap) {
   const P = 12.5, HOLD1 = 4.5, SWEEP = 1.5, HOLD2 = 4.5; // seconds (P leaves slack so every keyTime stays <= 1)
   const sw1 = HOLD1, sw2 = HOLD1 + SWEEP + HOLD2;
   const kt = (t) => (t / P).toFixed(4);
-  const flip = (i, n, showFirst) => {
-    const f = n > 1 ? i / (n - 1) : 0; const a1 = sw1 + SWEEP * f; const a2 = sw2 + SWEEP * f; const e = 0.02;
+  const scanTop = artTop - AFS, scanBot = artTop + artH - AFS;
+  // A row flips the moment the scanline reaches its middle; f = how far down the sweep that is.
+  const flip = (y, showFirst) => {
+    const f = Math.min(1, Math.max(0, (y - AFS * 0.55 - scanTop) / (scanBot - scanTop)));
+    const a1 = sw1 + SWEEP * f; const a2 = sw2 + SWEEP * f; const e = 0.02;
     const [v0, v1] = showFirst ? ['1', '0'] : ['0', '1'];
     return `<animate attributeName="opacity" values="${v0};${v0};${v1};${v1};${v0};${v0}" keyTimes="0;${kt(a1)};${kt(a1 + e)};${kt(a2)};${kt(a2 + e)};1" dur="${P}s" repeatCount="indefinite"/>`;
   };
@@ -481,10 +484,10 @@ function neofetchCard(T, d, profile, ascii, toneMap, logo, logoToneMap) {
   const logoTone = (logoToneMap || '').split('\n');
   const artSvg = art.map((l, i) => {
     const el = rowSvg(l, [...(tone[i] || '')], artTop + i * ALH, T.anim ? ` class="fade"${delay(T, 0.025 * i)}` : '');
-    return morph && el ? `<g>${flip(i, art.length, true)}${el}</g>` : el;
+    return morph && el ? `<g>${flip(artTop + i * ALH, true)}${el}</g>` : el;
   }).join('') + (morph ? logoRows.map((l, i) => {
     const el = rowSvg(l, [...(logoTone[i] || '')], logoTop + i * ALH);
-    return el ? `<g opacity="0">${flip(i, logoRows.length, false)}${el}</g>` : '';
+    return el ? `<g opacity="0">${flip(logoTop + i * ALH, false)}${el}</g>` : '';
   }).join('') : '');
   // A quick horizontal glitch on the whole portrait at each switch.
   const jitter = morph && T.anim > 1
@@ -509,13 +512,12 @@ function neofetchCard(T, d, profile, ascii, toneMap, logo, logoToneMap) {
   const cursor = T.anim > 1
     ? `<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${(0.7 + lines.length * 0.16).toFixed(2)}s" dur="0.01s" fill="freeze"/><rect class="blink" x="${ix + lastLen * CW + 8}" y="${lastY - FS + 2}" width="9" height="${FS + 2}" fill="${T.accent2}"/></g>`
     : '';
-  const scanTop = artTop - AFS, scanBot = artTop + artH - AFS;
   const scan = T.anim > 1
     ? (morph
       // In sync with the morph: sweeps during each switch, idles faintly at the top while holding.
       ? `<rect x="${x0 - 8}" y="${scanTop}" width="${AW * ACW + 16}" height="3" fill="${T.accent2}" class="glow">
-          <animate attributeName="y" dur="${P}s" repeatCount="indefinite" values="${scanTop};${scanTop};${scanBot};${scanTop};${scanTop};${scanBot}" keyTimes="0;${kt(sw1)};${kt(sw1 + SWEEP)};${kt(sw1 + SWEEP + 0.01)};${kt(sw2)};1"/>
-          <animate attributeName="opacity" dur="${P}s" repeatCount="indefinite" values=".15;.15;.9;.15;.15;.9" keyTimes="0;${kt(sw1)};${kt(sw1 + SWEEP)};${kt(sw1 + SWEEP + 0.01)};${kt(sw2)};1"/></rect>`
+          <animate attributeName="y" dur="${P}s" repeatCount="indefinite" values="${scanTop};${scanTop};${scanBot};${scanTop};${scanTop};${scanBot};${scanTop};${scanTop}" keyTimes="0;${kt(sw1)};${kt(sw1 + SWEEP)};${kt(sw1 + SWEEP + 0.01)};${kt(sw2)};${kt(sw2 + SWEEP)};${kt(sw2 + SWEEP + 0.01)};1"/>
+          <animate attributeName="opacity" dur="${P}s" repeatCount="indefinite" values=".15;.15;.9;.15;.15;.9;.15;.15" keyTimes="0;${kt(sw1)};${kt(sw1 + SWEEP)};${kt(sw1 + SWEEP + 0.01)};${kt(sw2)};${kt(sw2 + SWEEP)};${kt(sw2 + SWEEP + 0.01)};1"/></rect>`
       : `<rect x="${x0 - 8}" y="0" width="${AW * ACW + 16}" height="3" fill="${T.accent2}" opacity=".35" class="glow"><animate attributeName="y" values="${scanTop};${scanBot};${scanTop}" dur="5s" repeatCount="indefinite"/></rect>`)
     : '';
   const artDefs = '';
