@@ -408,7 +408,7 @@ function topReposCard(T, byRepo, login) {
 }
 
 // Terminal "neofetch" card: ASCII avatar on the left, profile + live GitHub stats on the right.
-function neofetchCard(T, d, profile, ascii, toneMap) {
+function neofetchCard(T, d, profile, ascii, toneMap, logo, logoToneMap) {
   const t = d.totals;
   const W = 58; // characters per info line
   const CW = 8.4, LH = 19, FS = 14; // char width, line height, font size (info column)
@@ -447,14 +447,14 @@ function neofetchCard(T, d, profile, ascii, toneMap) {
 
   const w = Math.round(ix + W * CW + 28);
   const lerp = (c1, c2, k) => '#' + [1, 3, 5].map((o) => Math.round(parseInt(c1.slice(o, o + 2), 16) * (1 - k) + parseInt(c2.slice(o, o + 2), 16) * k).toString(16).padStart(2, '0')).join('');
-  const toneColor = (t) => lerp(T.artDim, T.artBright, (Number(t) - 1) / 8);
+  // 'W' marks white parts of the logo; digits 1-9 are brightness levels on the theme's dim -> bright scale.
+  const toneColor = (t) => (t === 'W' ? T.text : lerp(T.artDim, T.artBright, (Number(t) - 1) / 8));
   const artH = art.length * ALH;
   const artTop = y0 - FS + Math.max(0, (lines.length * LH - artH) / 2) + AFS;
   const h = Math.max(y0 + lines.length * LH, artTop + artH) + 24;
-  const artSvg = art.map((l, i) => {
+  // One <text> per row; runs of the same brightness tone share a tspan.
+  const rowSvg = (l, tl, y, attrs = '') => {
     const chars = [...l]; if (!l.trim()) return '';
-    const tl = [...(tone[i] || '')];
-    // group runs of the same tone into one tspan
     let spans = '', run = '', cur = null;
     chars.forEach((ch, j) => {
       const t = tl[j] && tl[j] !== '0' ? tl[j] : (ch.trim() && ch !== '\u2800' ? '5' : '0');
@@ -462,8 +462,34 @@ function neofetchCard(T, d, profile, ascii, toneMap) {
       cur = t; run += ch;
     });
     if (run) spans += `<tspan fill="${cur === '0' ? 'none' : toneColor(cur)}">${esc(run)}</tspan>`;
-    return `<text x="${x0}" y="${(artTop + i * ALH).toFixed(1)}" font-size="${AFS}" xml:space="preserve" textLength="${(chars.length * ACW).toFixed(1)}" lengthAdjust="spacingAndGlyphs"${T.anim ? ` class="fade"${delay(T, 0.025 * i)}` : ''}>${spans}</text>`;
-  }).join('');
+    return `<text x="${x0}" y="${y.toFixed(1)}" font-size="${AFS}" xml:space="preserve" textLength="${(chars.length * ACW).toFixed(1)}" lengthAdjust="spacingAndGlyphs"${attrs}>${spans}</text>`;
+  };
+
+  // Photo <-> logo morph: hold the photo, a scan sweeps down flipping each row to the logo,
+  // hold the logo, the next sweep flips back. Rows switch the moment the scanline passes them.
+  const logoRows = logo ? logo.split('\n') : null;
+  const morph = Boolean(logoRows && T.anim);
+  const P = 12.5, HOLD1 = 4.5, SWEEP = 1.5, HOLD2 = 4.5; // seconds (P leaves slack so every keyTime stays <= 1)
+  const sw1 = HOLD1, sw2 = HOLD1 + SWEEP + HOLD2;
+  const kt = (t) => (t / P).toFixed(4);
+  const flip = (i, n, showFirst) => {
+    const f = n > 1 ? i / (n - 1) : 0; const a1 = sw1 + SWEEP * f; const a2 = sw2 + SWEEP * f; const e = 0.02;
+    const [v0, v1] = showFirst ? ['1', '0'] : ['0', '1'];
+    return `<animate attributeName="opacity" values="${v0};${v0};${v1};${v1};${v0};${v0}" keyTimes="0;${kt(a1)};${kt(a1 + e)};${kt(a2)};${kt(a2 + e)};1" dur="${P}s" repeatCount="indefinite"/>`;
+  };
+  const logoTop = morph ? artTop + (artH - logoRows.length * ALH) / 2 : 0;
+  const logoTone = (logoToneMap || '').split('\n');
+  const artSvg = art.map((l, i) => {
+    const el = rowSvg(l, [...(tone[i] || '')], artTop + i * ALH, T.anim ? ` class="fade"${delay(T, 0.025 * i)}` : '');
+    return morph && el ? `<g>${flip(i, art.length, true)}${el}</g>` : el;
+  }).join('') + (morph ? logoRows.map((l, i) => {
+    const el = rowSvg(l, [...(logoTone[i] || '')], logoTop + i * ALH);
+    return el ? `<g opacity="0">${flip(i, logoRows.length, false)}${el}</g>` : '';
+  }).join('') : '');
+  // A quick horizontal glitch on the whole portrait at each switch.
+  const jitter = morph && T.anim > 1
+    ? `<animateTransform attributeName="transform" type="translate" dur="${P}s" repeatCount="indefinite" values="0 0;0 0;-4 0;3 0;0 0;0 0;-4 0;3 0;0 0;0 0" keyTimes="0;${kt(sw1 - 0.15)};${kt(sw1 - 0.1)};${kt(sw1 - 0.05)};${kt(sw1)};${kt(sw2 - 0.15)};${kt(sw2 - 0.1)};${kt(sw2 - 0.05)};${kt(sw2)};1"/>`
+    : '';
 
   const lineSvg = lines.map((segs, i) => {
     if (!segs.length) return '';
@@ -483,8 +509,14 @@ function neofetchCard(T, d, profile, ascii, toneMap) {
   const cursor = T.anim > 1
     ? `<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${(0.7 + lines.length * 0.16).toFixed(2)}s" dur="0.01s" fill="freeze"/><rect class="blink" x="${ix + lastLen * CW + 8}" y="${lastY - FS + 2}" width="9" height="${FS + 2}" fill="${T.accent2}"/></g>`
     : '';
+  const scanTop = artTop - AFS, scanBot = artTop + artH - AFS;
   const scan = T.anim > 1
-    ? `<rect x="${x0 - 8}" y="0" width="${AW * ACW + 16}" height="3" fill="${T.accent2}" opacity=".35" class="glow"><animate attributeName="y" values="${artTop - AFS};${artTop + artH - AFS};${artTop - AFS}" dur="5s" repeatCount="indefinite"/></rect>`
+    ? (morph
+      // In sync with the morph: sweeps during each switch, idles faintly at the top while holding.
+      ? `<rect x="${x0 - 8}" y="${scanTop}" width="${AW * ACW + 16}" height="3" fill="${T.accent2}" class="glow">
+          <animate attributeName="y" dur="${P}s" repeatCount="indefinite" values="${scanTop};${scanTop};${scanBot};${scanTop};${scanTop};${scanBot}" keyTimes="0;${kt(sw1)};${kt(sw1 + SWEEP)};${kt(sw1 + SWEEP + 0.01)};${kt(sw2)};1"/>
+          <animate attributeName="opacity" dur="${P}s" repeatCount="indefinite" values=".15;.15;.9;.15;.15;.9" keyTimes="0;${kt(sw1)};${kt(sw1 + SWEEP)};${kt(sw1 + SWEEP + 0.01)};${kt(sw2)};1"/></rect>`
+      : `<rect x="${x0 - 8}" y="0" width="${AW * ACW + 16}" height="3" fill="${T.accent2}" opacity=".35" class="glow"><animate attributeName="y" values="${scanTop};${scanBot};${scanTop}" dur="5s" repeatCount="indefinite"/></rect>`)
     : '';
   const artDefs = '';
   const bar = `<circle cx="22" cy="20" r="5" fill="#ff5f57"/><circle cx="40" cy="20" r="5" fill="#febc2e"/><circle cx="58" cy="20" r="5" fill="#28c840"/>
@@ -495,7 +527,7 @@ ${styles(T)}${defs(T)}${artDefs}
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h + 13}" rx="12" fill="${T.bg}" stroke="${T.anim > 1 ? 'url(#edge)' : T.border}" stroke-opacity="${T.anim > 1 ? 0.55 : 1}"/>
 ${bar}
 <g transform="translate(0,14)">
-  <g${T.anim > 1 ? ' class="glow"' : ''}>${artSvg}</g>${scan}
+  <g${T.anim > 1 ? ' class="glow"' : ''}>${jitter}${artSvg}</g>${scan}
   ${lineSvg}${cursor}
 </g>
 </svg>`;
@@ -516,6 +548,10 @@ const profile = JSON.parse(readFileSync(join(HERE, 'profile.json'), 'utf8'));
 const ascii = readFileSync(join(HERE, 'ascii.txt'), 'utf8').replace(/\r/g, '').replace(/\n+$/, '');
 let toneMap = '';
 try { toneMap = readFileSync(join(HERE, 'ascii-tone.txt'), 'utf8').replace(/\r/g, ''); } catch { /* optional */ }
+// Optional logo the portrait morphs into (same character grid as ascii.txt).
+let logo = null, logoToneMap = '';
+try { logo = readFileSync(join(HERE, 'logo.txt'), 'utf8').replace(/\r/g, '').replace(/\n+$/, ''); } catch { /* no logo */ }
+try { logoToneMap = readFileSync(join(HERE, 'logo-tone.txt'), 'utf8').replace(/\r/g, ''); } catch { /* optional */ }
 
 for (const T of Object.values(THEMES)) {
   const dir = join(OUT, T.dir);
@@ -525,6 +561,6 @@ for (const T of Object.values(THEMES)) {
   writeFileSync(join(dir, 'languages.svg'), languagesCard(T, langs));
   writeFileSync(join(dir, 'rhythm.svg'), rhythmCard(T, data.times));
   writeFileSync(join(dir, 'top-repos.svg'), topReposCard(T, data.byRepo, data.viewer.login));
-  writeFileSync(join(dir, 'neofetch.svg'), neofetchCard(T, view, profile, ascii, toneMap));
+  writeFileSync(join(dir, 'neofetch.svg'), neofetchCard(T, view, profile, ascii, toneMap, logo, logoToneMap));
 }
 console.log(`Wrote ${Object.keys(THEMES).length} themes to ${OUT}: ${data.times.length} commits, ${data.byRepo.length} repositories, lifetime ${data.lifetime} contributions.`);
