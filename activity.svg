@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif">
+<style>.fade{opacity:0;animation:fade .8s ease forwards}@keyframes fade{to{opacity:1}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleY(0)}}</style>
+<rect x="0.5" y="0.5" width="999" height="299" rx="12" fill="#0d0d0d" stroke="#2a2400" stroke-opacity="1"/>
+<g class="fade">
+  <path class="pulse" d="M24 34h7l4-10 6 20 4-10h7" fill="none" stroke="#FFD700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="39" fill="#FFD700" font-size="18" font-weight="700" letter-spacing="0.5">ACTIVITY · LAST 12 MONTHS</text>
+  <text x="976" y="38" fill="#8a8a8a" font-size="12" text-anchor="end">Contributions per month, all repositories</text>
+</g>
+<g class="fade"><line x1="60" x2="960" y1="240" y2="240" stroke="#262626"/><text x="50" y="244" fill="#8a8a8a" font-size="11" text-anchor="end">0</text><line x1="60" x2="960" y1="183.33333333333334" y2="183.33333333333334" stroke="#262626"/><text x="50" y="187.33333333333334" fill="#8a8a8a" font-size="11" text-anchor="end">100</text><line x1="60" x2="960" y1="126.66666666666667" y2="126.66666666666667" stroke="#262626"/><text x="50" y="130.66666666666669" fill="#8a8a8a" font-size="11" text-anchor="end">200</text><line x1="60" x2="960" y1="70" y2="70" stroke="#262626"/><text x="50" y="74" fill="#8a8a8a" font-size="11" text-anchor="end">300</text></g><g class="grow" style="animation-delay:0s"></g>
+      <text x="97.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Jan</text>
+      <g class="grow" style="animation-delay:0.05s"></g>
+      <text x="172.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Feb</text>
+      <g class="grow" style="animation-delay:0.1s"><rect x="226.5" y="211.1" width="42.00000000000001" height="28.900000000000002" fill="#FFD700"/></g>
+      <text x="247.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Mar</text>
+      <text x="247.5" y="205.1" fill="#e6e6e6" font-size="10" text-anchor="middle">51</text><g class="grow" style="animation-delay:0.15000000000000002s"><rect x="301.5" y="231.5" width="42.00000000000001" height="8.5" fill="#FFD700"/></g>
+      <text x="322.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Apr</text>
+      <text x="322.5" y="225.5" fill="#e6e6e6" font-size="10" text-anchor="middle">15</text><g class="grow" style="animation-delay:0.2s"><rect x="376.5" y="237.73333333333332" width="42.00000000000001" height="2.2666666666666666" fill="#FFD700"/></g>
+      <text x="397.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">May</text>
+      <text x="397.5" y="231.73333333333332" fill="#e6e6e6" font-size="10" text-anchor="middle">4</text><g class="grow" style="animation-delay:0.25s"><rect x="451.5" y="158.4" width="42.00000000000001" height="81.6" fill="#FFD700"/><rect x="451.5" y="156.13333333333333" width="42.00000000000001" height="2.2666666666666666" fill="#FF9F1C"/></g>
+      <text x="472.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Jun</text>
+      <text x="472.5" y="150.13333333333333" fill="#e6e6e6" font-size="10" text-anchor="middle">148</text><g class="grow" style="animation-delay:0.30000000000000004s"><rect x="526.5" y="178.23333333333335" width="42.00000000000001" height="61.766666666666666" fill="#FFD700"/><rect x="526.5" y="177.66666666666669" width="42.00000000000001" height="0.5666666666666667" fill="#FF9F1C"/></g>
+      <text x="547.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Jul</text>
+      <text x="547.5" y="171.66666666666669" fill="#e6e6e6" font-size="10" text-anchor="middle">110</text><g class="grow" style="animation-delay:0.35000000000000003s"><rect x="601.5" y="156.7" width="42.00000000000001" height="83.3" fill="#FFD700"/><rect x="601.5" y="155.56666666666666" width="42.00000000000001" height="1.1333333333333333" fill="#FF9F1C"/></g>
+      <text x="622.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Aug</text>
+      <text x="622.5" y="149.56666666666666" fill="#e6e6e6" font-size="10" text-anchor="middle">149</text><g class="grow" style="animation-delay:0.4s"><rect x="676.5" y="128.93333333333334" width="42.00000000000001" height="111.06666666666666" fill="#FFD700"/><rect x="676.5" y="126.66666666666667" width="42.00000000000001" height="2.2666666666666666" fill="#FF9F1C"/></g>
+      <text x="697.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Sep</text>
+      <text x="697.5" y="120.66666666666667" fill="#e6e6e6" font-size="10" text-anchor="middle">200</text><g class="grow" style="animation-delay:0.45s"><rect x="751.5" y="135.16666666666666" width="42.00000000000001" height="104.83333333333334" fill="#FFD700"/><rect x="751.5" y="131.76666666666665" width="42.00000000000001" height="3.4" fill="#FF9F1C"/></g>
+      <text x="772.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Oct</text>
+      <text x="772.5" y="125.76666666666665" fill="#e6e6e6" font-size="10" text-anchor="middle">191</text><g class="grow" style="animation-delay:0.5s"><rect x="826.5" y="128.93333333333334" width="42.00000000000001" height="111.06666666666666" fill="#FFD700"/><rect x="826.5" y="109.10000000000001" width="42.00000000000001" height="19.833333333333332" fill="#FF9F1C"/></g>
+      <text x="847.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Nov</text>
+      <text x="847.5" y="103.10000000000001" fill="#e6e6e6" font-size="10" text-anchor="middle">231</text><g class="grow" style="animation-delay:0.55s"><rect x="901.5" y="177.66666666666669" width="42.00000000000001" height="62.33333333333333" fill="#FFD700"/><rect x="901.5" y="160.10000000000002" width="42.00000000000001" height="17.566666666666666" fill="#FF9F1C"/></g>
+      <text x="922.5" y="258" fill="#8a8a8a" font-size="11" text-anchor="middle">Dec</text>
+      <text x="922.5" y="154.10000000000002" fill="#e6e6e6" font-size="10" text-anchor="middle">141</text><g class="fade"><rect x="60" y="274" width="10" height="10" rx="2" fill="#FFD700"/><text x="76" y="283" fill="#e6e6e6" font-size="12">Commits</text><rect x="200" y="274" width="10" height="10" rx="2" fill="#FF9F1C"/><text x="216" y="283" fill="#e6e6e6" font-size="12">Pull requests</text><rect x="340" y="274" width="10" height="10" rx="2" fill="#E9E3C9"/><text x="356" y="283" fill="#e6e6e6" font-size="12">Reviews</text><rect x="480" y="274" width="10" height="10" rx="2" fill="#8C7A2E"/><text x="496" y="283" fill="#e6e6e6" font-size="12">Issues</text></g>
+</svg>

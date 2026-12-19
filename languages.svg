@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="290" viewBox="0 0 490 290" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif">
+<style>.fade{opacity:0;animation:fade .8s ease forwards}@keyframes fade{to{opacity:1}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleY(0)}}</style>
+<rect x="0.5" y="0.5" width="489" height="289" rx="12" fill="#0d0d0d" stroke="#2a2400" stroke-opacity="1"/>
+<g class="fade">
+  <path class="pulse" d="M24 34h7l4-10 6 20 4-10h7" fill="none" stroke="#FFD700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="39" fill="#FFD700" font-size="18" font-weight="700" letter-spacing="0.5">LANGUAGES</text>
+  <text x="466" y="38" fill="#8a8a8a" font-size="12" text-anchor="end">weighted by my commits</text>
+</g>
+<g class="fade"><path d="M 120 92 A 78 78 0 0 1 138.7527032999612 245.71219267029335 L 132.0209636538213 218.53345683993166 A 50 50 0 0 0 120 120 Z" fill="#3178c6" stroke="#0d0d0d" stroke-width="1.5"/><path d="M 138.7527032999612 245.71219267029335 A 78 78 0 0 1 44.558620471130965 150.18590767203455 L 71.64014132764805 157.2986587641247 A 50 50 0 0 0 132.0209636538213 218.53345683993166 Z" fill="#3572A5" stroke="#0d0d0d" stroke-width="1.5"/><path d="M 44.558620471130965 150.18590767203455 A 78 78 0 0 1 68.94287306416177 111.03246834860983 L 87.27107247702679 132.20030022346782 A 50 50 0 0 0 71.64014132764805 157.2986587641247 Z" fill="#f1e05a" stroke="#0d0d0d" stroke-width="1.5"/><path d="M 68.94287306416177 111.03246834860983 A 78 78 0 0 1 80.65342206289044 102.65130435829538 L 94.777834655699 126.8277592040355 A 50 50 0 0 0 87.27107247702679 132.20030022346782 Z" fill="#663399" stroke="#0d0d0d" stroke-width="1.5"/><path d="M 80.65342206289044 102.65130435829538 A 78 78 0 0 1 91.52119369286643 97.38486665080916 L 101.74435493132464 123.45183759667253 A 50 50 0 0 0 94.777834655699 126.8277592040355 Z" fill="#A97BFF" stroke="#0d0d0d" stroke-width="1.5"/><path d="M 91.52119369286643 97.38486665080916 A 78 78 0 0 1 101.24335790097328 94.28878301619358 L 107.97651147498287 121.46716860012408 A 50 50 0 0 0 101.74435493132464 123.45183759667253 Z" fill="#e34c26" stroke="#0d0d0d" stroke-width="1.5"/><path d="M 101.24335790097328 94.28878301619358 A 78 78 0 0 1 120.00000000000006 92 L 120.00000000000003 120 A 50 50 0 0 0 107.97651147498287 121.46716860012408 Z" fill="#555" stroke="#0d0d0d" stroke-width="1.5"/></g><text x="120" y="176" fill="#FFD700" font-size="15" font-weight="700" text-anchor="middle">TypeScript</text><g class="fade" style="animation-delay:0s"><circle cx="250" cy="96" r="6" fill="#3178c6"/>
+    <text x="264" y="100" fill="#e6e6e6" font-size="13">TypeScript</text>
+    <text x="466" y="100" fill="#8a8a8a" font-size="13" text-anchor="end">46.1%</text></g><g class="fade" style="animation-delay:0.08s"><circle cx="250" cy="122" r="6" fill="#3572A5"/>
+    <text x="264" y="126" fill="#e6e6e6" font-size="13">Python</text>
+    <text x="466" y="126" fill="#8a8a8a" font-size="13" text-anchor="end">33.0%</text></g><g class="fade" style="animation-delay:0.16s"><circle cx="250" cy="148" r="6" fill="#f1e05a"/>
+    <text x="264" y="152" fill="#e6e6e6" font-size="13">JavaScript</text>
+    <text x="466" y="152" fill="#8a8a8a" font-size="13" text-anchor="end">9.6%</text></g><g class="fade" style="animation-delay:0.24s"><circle cx="250" cy="174" r="6" fill="#663399"/>
+    <text x="264" y="178" fill="#e6e6e6" font-size="13">CSS</text>
+    <text x="466" y="178" fill="#8a8a8a" font-size="13" text-anchor="end">2.9%</text></g><g class="fade" style="animation-delay:0.32s"><circle cx="250" cy="200" r="6" fill="#A97BFF"/>
+    <text x="264" y="204" fill="#e6e6e6" font-size="13">Kotlin</text>
+    <text x="466" y="204" fill="#8a8a8a" font-size="13" text-anchor="end">2.5%</text></g><g class="fade" style="animation-delay:0.4s"><circle cx="250" cy="226" r="6" fill="#e34c26"/>
+    <text x="264" y="230" fill="#e6e6e6" font-size="13">HTML</text>
+    <text x="466" y="230" fill="#8a8a8a" font-size="13" text-anchor="end">2.1%</text></g><g class="fade" style="animation-delay:0.48s"><circle cx="250" cy="252" r="6" fill="#555"/>
+    <text x="264" y="256" fill="#e6e6e6" font-size="13">Other</text>
+    <text x="466" y="256" fill="#8a8a8a" font-size="13" text-anchor="end">3.9%</text></g>
+</svg>
