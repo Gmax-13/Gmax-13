@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="176" viewBox="0 0 1000 176" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif">
+<style>.fade{opacity:0;animation:fade .8s ease forwards}@keyframes fade{to{opacity:1}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleY(0)}}</style>
+<rect x="0.5" y="0.5" width="999" height="175" rx="12" fill="#0d0d0d" stroke="#2a2400" stroke-opacity="1"/>
+<g class="fade">
+  <path class="pulse" d="M24 34h7l4-10 6 20 4-10h7" fill="none" stroke="#FFD700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="39" fill="#FFD700" font-size="18" font-weight="700" letter-spacing="0.5">TOP REPOSITORIES</text>
+  <text x="976" y="38" fill="#8a8a8a" font-size="12" text-anchor="end">by my commits · last 12 months · private repos stay anonymous</text>
+</g>
+<g class="fade" style="animation-delay:0s"><rect x="24" y="62" width="309" height="92" rx="10" fill="#151515" stroke="#222" stroke-dasharray="5 4"/>
+      <text x="38" y="88" fill="#FFD700" font-size="15" font-weight="700">#1</text>
+      <text x="68" y="88" font-size="15" font-weight="600"><tspan fill="#8a8a8a">🔒 </tspan><tspan fill="#e6e6e6" font-style="italic">Something's cooking</tspan><tspan fill="#e6e6e6">…</tspan></text>
+      <text x="38" y="110" fill="#8a8a8a" font-size="12">287 commits · Private · Organization · <tspan fill="#3572A5">●</tspan> Python</text>
+      <rect x="38" y="128" width="281" height="8" rx="4" fill="#1c1c1c"/>
+      <rect x="38" y="128" width="281" height="8" rx="4" fill="#FFD700"></rect></g><g class="fade" style="animation-delay:0.15s"><rect x="345" y="62" width="309" height="92" rx="10" fill="#151515" stroke="#222" stroke-dasharray="5 4"/>
+      <text x="359" y="88" fill="#FFD700" font-size="15" font-weight="700">#2</text>
+      <text x="389" y="88" font-size="15" font-weight="600"><tspan fill="#8a8a8a">🔒 </tspan><tspan fill="#e6e6e6" font-style="italic">Top secret build</tspan><tspan fill="#e6e6e6">…</tspan></text>
+      <text x="359" y="110" fill="#8a8a8a" font-size="12">156 commits · Private · Personal · <tspan fill="#3572A5">●</tspan> Python</text>
+      <rect x="359" y="128" width="281" height="8" rx="4" fill="#1c1c1c"/>
+      <rect x="359" y="128" width="152.73867595818814" height="8" rx="4" fill="#FFD700"></rect></g><g class="fade" style="animation-delay:0.3s"><rect x="666" y="62" width="309" height="92" rx="10" fill="#151515" stroke="#222" stroke-dasharray="5 4"/>
+      <text x="680" y="88" fill="#FFD700" font-size="15" font-weight="700">#3</text>
+      <text x="710" y="88" font-size="15" font-weight="600"><tspan fill="#8a8a8a">🔒 </tspan><tspan fill="#e6e6e6" font-style="italic">Under wraps</tspan><tspan fill="#e6e6e6">…</tspan></text>
+      <text x="680" y="110" fill="#8a8a8a" font-size="12">145 commits · Private · Collaborator · <tspan fill="#3178c6">●</tspan> TypeScript</text>
+      <rect x="680" y="128" width="281" height="8" rx="4" fill="#1c1c1c"/>
+      <rect x="680" y="128" width="141.96864111498257" height="8" rx="4" fill="#FFD700"></rect></g>
+</svg>

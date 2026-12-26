@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="290" viewBox="0 0 1000 290" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif">
+<style>.fade{opacity:0;animation:fade .8s ease forwards}@keyframes fade{to{opacity:1}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleY(0)}}</style>
+<rect x="0.5" y="0.5" width="999" height="289" rx="12" fill="#0d0d0d" stroke="#2a2400" stroke-opacity="1"/>
+<g class="fade">
+  <path class="pulse" d="M24 34h7l4-10 6 20 4-10h7" fill="none" stroke="#FFD700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="39" fill="#FFD700" font-size="18" font-weight="700" letter-spacing="0.5">GMAX-13 · CODEPULSE</text>
+  <text x="976" y="38" fill="#8a8a8a" font-size="12" text-anchor="end">Public + private + organizations · updated 26 Dec 2026</text>
+</g>
+<g class="fade" style="animation-delay:0s"><rect x="24" y="64" width="150" height="86" rx="10" fill="#151515" stroke="#222"/>
+      <text x="38" y="88" fill="#8a8a8a" font-size="12">Contributions</text>
+      <text x="38" y="120" fill="#FFD700" font-size="28" font-weight="700">1,428</text>
+      <text x="38" y="139" fill="#666" font-size="11">last 12 months</text></g><g class="fade" style="animation-delay:0.1s"><rect x="186" y="64" width="150" height="86" rx="10" fill="#151515" stroke="#222"/>
+      <text x="200" y="88" fill="#8a8a8a" font-size="12">Commits</text>
+      <text x="200" y="120" fill="#e6e6e6" font-size="28" font-weight="700">1,176</text>
+      <text x="200" y="139" fill="#666" font-size="11">default branches</text></g><g class="fade" style="animation-delay:0.2s"><rect x="348" y="64" width="150" height="86" rx="10" fill="#151515" stroke="#222"/>
+      <text x="362" y="88" fill="#8a8a8a" font-size="12">Pull requests</text>
+      <text x="362" y="120" fill="#e6e6e6" font-size="28" font-weight="700">86</text>
+      <text x="362" y="139" fill="#666" font-size="11">opened</text></g><g class="fade" style="animation-delay:0.30000000000000004s"><rect x="510" y="64" width="150" height="86" rx="10" fill="#151515" stroke="#222"/>
+      <text x="524" y="88" fill="#8a8a8a" font-size="12">Reviews</text>
+      <text x="524" y="120" fill="#e6e6e6" font-size="28" font-weight="700">0</text>
+      <text x="524" y="139" fill="#666" font-size="11">on others' PRs</text></g><g class="fade" style="animation-delay:0.4s"><rect x="672" y="64" width="150" height="86" rx="10" fill="#151515" stroke="#222"/>
+      <text x="686" y="88" fill="#8a8a8a" font-size="12">Issues</text>
+      <text x="686" y="120" fill="#e6e6e6" font-size="28" font-weight="700">0</text>
+      <text x="686" y="139" fill="#666" font-size="11">opened</text></g><g class="fade" style="animation-delay:0.5s"><rect x="834" y="64" width="150" height="86" rx="10" fill="#151515" stroke="#222"/>
+      <text x="848" y="88" fill="#8a8a8a" font-size="12">Repositories</text>
+      <text x="848" y="120" fill="#e6e6e6" font-size="28" font-weight="700">33</text>
+      <text x="848" y="139" fill="#666" font-size="11">committed to</text></g>
+  <g class="fade" style="animation-delay:0.6s">
+    <text x="24" y="186" fill="#8a8a8a" font-size="12">Where my commits go</text>
+    <clipPath id="bar"><rect x="24" y="200" width="470" height="12" rx="6"/></clipPath><g clip-path="url(#bar)"><rect x="24" y="200" width="232.20238095238096" height="12" fill="#FFD700"/><rect x="256.20238095238096" y="200" width="179.84693877551018" height="12" fill="#FF9F1C"/><rect x="436.04931972789115" y="200" width="57.95068027210884" height="12" fill="#E9E3C9"/></g>
+    <circle cx="30" cy="232" r="5" fill="#FFD700"/><text x="40" y="236" fill="#e6e6e6" font-size="12">Personal <tspan fill="#8a8a8a">49%</tspan></text><circle cx="190" cy="232" r="5" fill="#FF9F1C"/><text x="200" y="236" fill="#e6e6e6" font-size="12">Organizations <tspan fill="#8a8a8a">38%</tspan></text><circle cx="350" cy="232" r="5" fill="#E9E3C9"/><text x="360" y="236" fill="#e6e6e6" font-size="12">Others <tspan fill="#8a8a8a">12%</tspan></text>
+    <text x="24" y="262" fill="#666" font-size="11">19 public + 14 private repositories · 1 organization</text>
+  </g>
+  <g class="fade" style="animation-delay:0.8s">
+    <rect x="540" y="172" width="210" height="96" rx="10" fill="#151515" stroke="#222"/>
+    <text x="554" y="194" fill="#8a8a8a" font-size="12">🔥 Current streak</text>
+    <text x="554" y="230" fill="#FFD700" font-size="30" font-weight="700">1<tspan font-size="14" fill="#8a8a8a"> day</tspan></text>
+    <text x="554" y="254" fill="#666" font-size="11">Longest ever: 12 days</text>
+    <rect x="762" y="172" width="214" height="96" rx="10" fill="#151515" stroke="#222"/>
+    <text x="776" y="194" fill="#8a8a8a" font-size="12">Coding personality</text>
+    <text x="776" y="230" fill="#e6e6e6" font-size="20" font-weight="700">🦉 Night Owl</text>
+    <text x="776" y="254" fill="#666" font-size="11">1,473 contributions since 2024</text>
+  </g>
+</svg>
